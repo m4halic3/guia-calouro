@@ -24,8 +24,6 @@
 .cartao, .contato, .aula, .btn, .materia, .chip, .abas button {
   @include com-movimento { transition: translate .25s, box-shadow .25s, border-color .2s, background-color .2s; }
 }
-.checklist input::after { @include com-movimento { transition: scale .3s cubic-bezier(.3, 1.8, .5, 1), opacity .1s; } }
-.checklist b { @include com-movimento { transition: background-size .35s, color .2s; } }
 .recado { @include com-movimento { transition: opacity .25s, visibility .25s; } }
 .chave input::before { @include com-movimento { transition: transform .2s; } }
 .cartao, .contato, button.aula { @include com-movimento { &:hover { translate: 0 -4px; box-shadow: var(--sombra); } } }

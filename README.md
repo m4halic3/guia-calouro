@@ -10,7 +10,7 @@ As informações de quem está chegando ficam espalhadas entre editais, regulame
 
 | Seção | O que você encontra |
 | --- | --- |
-| Primeiros passos | Datas do Sisu 2027 e um checklist de chegada, salvo no navegador |
+| Primeiros passos | Datas do Sisu 2027 e guia de matrícula passo a passo, com a lista de documentos |
 | Horários | Grade do 1º, 3º e 5º semestres, com professor, e-mail e plantão de cada disciplina |
 | Contatos | Busca de professores e setores, com cópia de e-mails |
 | O curso | Matriz curricular que mostra os pré-requisitos e o que cada disciplina libera |
@@ -67,6 +67,6 @@ O site usa HTML, SCSS e JavaScript, sem framework e sem banco de dados. O conte�
 
 ## Fontes das informações
 
-Projeto Pedagógico do Curso, estrutura curricular, horário 1/2027, plantão docente 1/2026, regulamentos de abono de faltas e de aproveitamento de estudos, página do curso no site do campus e Edital SESu nº 98/2026 (Sisu 2027).
+Projeto Pedagógico do Curso, estrutura curricular, horário 1/2027, plantão docente 1/2026, regulamentos de abono de faltas e de aproveitamento de estudos, página do curso no site do campus, Edital SESu nº 98/2026 (Sisu 2027), Edital IFSP-SISU nº 10/2026 e manuais de matrícula do IFSP.
 
 Este guia é informativo. Em caso de divergência, valem os documentos oficiais do IFSP.

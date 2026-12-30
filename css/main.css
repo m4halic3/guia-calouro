@@ -924,8 +924,9 @@ a[target=_blank]:not(.btn) > .icone {
   color: var(--texto);
   margin-right: auto;
 }
-.topo .marca .recorte {
-  font-size: 1.35rem;
+.topo .marca img {
+  display: block;
+  flex: none;
 }
 .topo .topo__acoes {
   display: flex;
@@ -1334,119 +1335,112 @@ section > p {
   }
 }
 
-#primeiros-passos .caderno {
-  max-width: 660px;
-  margin: 4rem auto 0;
-}
-#primeiros-passos .caderno h3 {
-  font-size: 2rem;
-}
-
-#progresso {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 16px;
-  border: 0;
-  background: var(--borda);
-  /* Um bloco por item, como no "i" da logo */
-  mask-image: repeating-linear-gradient(90deg, #000 0 calc(14.2857142857% - 5px), transparent 0 14.2857142857%);
-}
-#progresso::-webkit-progress-bar {
-  background: var(--borda);
-}
-#progresso::-webkit-progress-value {
-  background: var(--verde);
-  transition: inline-size 0.4s;
-}
-#progresso::-moz-progress-bar {
-  background: var(--verde);
-}
-
-.checklist {
-  margin: 1rem 0 0;
+/* Matrícula: seis passos numerados */
+.passos {
+  display: grid;
+  gap: 1.8rem 1.1rem;
+  margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
-  text-align: left;
+  counter-reset: passo;
 }
-.checklist li + li {
-  border-top: 1px dashed var(--borda-controle);
+@media (min-width: 700px) {
+  .passos {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-.checklist label {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 60px;
-  padding: 0.6rem 0.5rem;
-  cursor: pointer;
+@media (min-width: 900px) {
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
-.checklist label:hover {
-  background: var(--realce);
-}
-.checklist label > span {
-  flex: 1;
-  min-width: 0;
-}
-.checklist small {
-  display: block;
-  color: var(--suave);
-  font-size: 0.9rem;
-}
-.checklist b {
-  font-weight: 600;
-  font-size: 1.06rem;
-  background: linear-gradient(var(--vermelho), var(--vermelho)) no-repeat 0 58%/0 2px;
-  box-decoration-break: clone;
-}
-.checklist input {
-  appearance: none;
-  flex: none;
+.passos li {
+  counter-increment: passo;
   position: relative;
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  border: 2.5px solid var(--texto);
-  border-radius: 5px 9px 4px 8px/8px 4px 9px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.2rem 1.2rem 1.1rem;
+  border: 1px solid var(--borda);
+  border-radius: 4px;
   background: var(--superficie);
-  cursor: pointer;
-  rotate: -2deg;
-  /* Visto desenhado à mão, que passa da caixinha */
+  text-align: center;
 }
-.checklist input::after {
-  content: "";
+.passos li::before {
+  content: counter(passo);
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 38px;
-  height: 36px;
-  background: var(--verde);
-  opacity: 0;
-  scale: 0.3;
-  transform-origin: 30% 90%;
-  clip-path: polygon(8% 56%, 18% 47%, 36% 68%, 88% 4%, 99% 13%, 40% 95%, 32% 94%);
+  top: -1.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.7rem;
+  background: var(--marca);
+  color: var(--sobre-marca);
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  rotate: -4deg;
+  clip-path: polygon(4% 0, 100% 5%, 95% 100%, 0 94%);
 }
-.checklist input:checked::after {
-  opacity: 1;
-  scale: 1;
+.passos li:nth-child(even)::before {
+  background: var(--vermelho);
+  color: var(--sobre-vermelho);
+  rotate: 4deg;
 }
-.checklist li:nth-child(even) input {
-  rotate: 2deg;
+.passos h4 {
+  margin: 0 0 0.5rem;
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  text-transform: uppercase;
 }
-.checklist li:has(:checked) b {
-  color: var(--suave);
-  background-size: 100% 2px;
+.passos p {
+  margin: 0;
+}
+.passos__link {
+  margin-top: auto !important;
+  padding-top: 0.9rem;
+  font-weight: 700;
 }
 
-.carimbo {
-  width: fit-content;
-  margin: 1.4rem auto 0;
-  padding: 0.3rem 1.1rem;
-  border: 4px double var(--vermelho);
+.passos__acao {
+  margin: 2rem auto 4rem;
+}
+
+.passos__depois {
+  margin-top: 2rem;
+}
+
+#documentos {
+  max-width: 820px;
+  margin: 0 auto;
+}
+#documentos details {
+  text-align: left;
+}
+
+.documentos {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .documentos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.documentos li {
+  padding: 0.8rem;
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+}
+.documentos strong {
+  display: block;
   color: var(--vermelho);
-  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  rotate: -4deg;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.3;
 }
 
 /* ---------- Horários ---------- */
@@ -1964,6 +1958,9 @@ footer p {
 footer a {
   color: var(--link-painel);
 }
+footer .autoria {
+  font-weight: 700;
+}
 
 #painel-acesso {
   width: min(94vw, 480px);
@@ -2164,14 +2161,6 @@ footer a {
 /* transform e opacity ficam de fora aqui: quem anima os dois nestes elementos é o GSAP */
 :root:not([data-movimento=reduzido]) .cartao, :root:not([data-movimento=reduzido]) .contato, :root:not([data-movimento=reduzido]) .aula, :root:not([data-movimento=reduzido]) .btn, :root:not([data-movimento=reduzido]) .materia, :root:not([data-movimento=reduzido]) .chip, :root:not([data-movimento=reduzido]) .abas button {
   transition: translate 0.25s, box-shadow 0.25s, border-color 0.2s, background-color 0.2s;
-}
-
-:root:not([data-movimento=reduzido]) .checklist input::after {
-  transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1), opacity 0.1s;
-}
-
-:root:not([data-movimento=reduzido]) .checklist b {
-  transition: background-size 0.35s, color 0.2s;
 }
 
 :root:not([data-movimento=reduzido]) .recado {

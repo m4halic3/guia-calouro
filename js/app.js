@@ -158,22 +158,6 @@ function simular() {
   out.dataset.estado = estado; out.textContent = texto;
 }
 
-/* Checklist */
-function iniciarChecklist() {
-  const feitos = store.get("checklist", []);
-  const caixas = $$("#checklist input");
-  const atualizar = () => {
-    const marcados = caixas.filter(c => c.checked).map(c => c.value);
-    store.set("checklist", marcados);
-    $("#progresso").value = marcados.length;
-    $("#progresso-texto").textContent = `${marcados.length} de ${caixas.length} concluídos`;
-    $("#carimbo").hidden = marcados.length < caixas.length;
-  };
-  $("#progresso").max = caixas.length;
-  caixas.forEach(c => { c.checked = feitos.includes(c.value); c.addEventListener("change", atualizar); });
-  atualizar();
-}
-
 /* Inicialização */
 $$("[data-atualizado]").forEach(n => (n.textContent = ATUALIZADO));
 $$("[data-sem]").forEach(b => b.addEventListener("click", () => {
@@ -183,7 +167,6 @@ $$("[data-sem]").forEach(b => b.addEventListener("click", () => {
 desenharHorario(["1", "3", "5"].includes(store.get("semestre")) ? store.get("semestre") : "1");
 desenharContatos();
 desenharMatriz();
-iniciarChecklist();
 $("#busca").addEventListener("input", desenharContatos);
 $$("#simulador input, #simulador select").forEach(i => i.addEventListener("input", simular));
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guia do Calouro 2027 · TSI IFSP Itapetininga</title>
   <meta name="description" content="Guia do curso de Tecnologia em Sistemas para Internet do IFSP Itapetininga: horários, contatos, regras e dicas.">
-  <link rel="icon" href="assets/logo-tsi.png">
+  <link rel="icon" href="assets/logo-tsi-redonda.png">
   <meta name="theme-color" content="#f6f3ea">
   <script src="js/preferencias.js"></script>
   <link rel="stylesheet" href="css/main.css">
@@ -39,7 +39,7 @@
 <div class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <header class="topo">
-  <a class="marca" href="#inicio"><span class="recorte" aria-hidden="true"><i>T</i><i>S</i><i>i</i></span> <span><span class="so-leitor">TSI, </span>Guia 2027</span></a>
+  <a class="marca" href="#inicio"><img src="assets/logo-tsi-redonda.png" alt="TSI" width="44" height="44"> <span>Guia 2027</span></a>
   <div class="topo__acoes">
     <button id="tema-btn" class="botao-icone" type="button" aria-label="Mudar o tema"><svg class="icone" aria-hidden="true"><use href="#i-lua"/></svg><span class="rotulo">Tema</span></button>
     <button id="acesso-btn" class="botao-icone" type="button" aria-label="Acessibilidade" title="Acessibilidade" aria-haspopup="dialog"><svg class="icone" aria-hidden="true"><use href="#i-acesso"/></svg><span class="rotulo">Acessibilidade</span></button>
@@ -96,26 +96,38 @@
       <li><time>19 a 23/01</time> Inscrição no <a href="https://acessounico.mec.gov.br/sisu" target="_blank" rel="noopener">Sisu</a></li>
       <li><time>29/01</time> Resultado da chamada regular</li>
       <li><time>29/01 a 02/02</time> Manifestação de interesse na lista de espera</li>
-      <li><time>A confirmar</time> Matrícula, conforme edital do IFSP</li>
+      <li><time>A confirmar</time> <a href="#t-matricula">Matrícula</a>, conforme edital do IFSP</li>
     </ol>
-    <p class="aviso">Os documentos e prazos da matrícula serão definidos pelo edital do IFSP. Leia o edital antes de enviar qualquer coisa. Dúvidas: <a href="mailto:cra.itp@ifsp.edu.br">cra.itp@ifsp.edu.br</a>.</p>
+    <h3 id="t-matricula">Matrícula <em>passo a passo</em></h3>
+    <p class="aviso">O edital de matrícula de 2027 ainda não foi publicado. Este guia segue o de 2026, então prazos e documentos podem mudar. Confira sempre o edital novo.</p>
+    <ol class="passos" aria-labelledby="t-matricula">
+      <li><h4>Crie sua conta gov.br</h4><p>O pedido de matrícula é feito por ela. Use um e-mail que você abre todo dia, porque os avisos chegam nele.</p><p class="passos__link"><a href="https://manuais.ifsp.edu.br/books/candidatosas-ingressantes-como-alunosas-no-ifsp/page/etapa-0-criando-uma-nova-conta-na-plataforma-govbr-UO9" target="_blank" rel="noopener">Como criar a conta</a></p></li>
+      <li><h4>Veja se você foi convocado</h4><p>Confira o resultado no Sisu e a convocação no site do IFSP. Não foi chamado? Manifeste interesse na lista de espera, no Sisu.</p><p class="passos__link"><a href="https://processoseletivo.ifsp.edu.br/" target="_blank" rel="noopener">Processos seletivos do IFSP</a></p></li>
+      <li><h4>Separe os documentos</h4><p>Deixe tudo digitalizado e legível antes de o prazo abrir. Ele dura poucos dias.</p><p class="passos__link"><a href="#documentos">Ver a lista de documentos</a></p></li>
+      <li><h4>Faça o pedido no gov.br</h4><p>Preencha o formulário e envie os documentos dentro do prazo da sua chamada. Sem o pedido no prazo, não há recurso.</p><p class="passos__link"><a href="https://manuais.ifsp.edu.br/books/candidatosas-ingressantes-como-alunosas-no-ifsp/chapter/cursos-superiores-matricula" target="_blank" rel="noopener">Ver o manual do IFSP</a></p></li>
+      <li><h4>Acompanhe e corrija</h4><p>A equipe do campus pode pedir correções. Olhe o e-mail e o gov.br todos os dias até sair o resultado.</p><p class="passos__link"><a href="https://manuais.ifsp.edu.br/books/candidatosas-ingressantes-como-alunosas-no-ifsp/page/correcoes-de-dados-e-documentos-e-situacao-de-pedido-de-matricula-OXF" target="_blank" rel="noopener">Como corrigir o pedido</a></p></li>
+      <li><h4>Confira o resultado</h4><p>Deu certo? Você recebe uma mensagem quando a matrícula entra no SUAP. Se for indeferida, há um prazo curto para recurso.</p><p class="passos__link"><a href="https://manuais.ifsp.edu.br/books/candidatosas-ingressantes-como-alunosas-no-ifsp/page/como-solicitar-recurso-contra-pedido-de-matricula-indeferido" target="_blank" rel="noopener">Como pedir recurso</a></p></li>
+    </ol>
+    <p class="passos__acao"><a class="btn" href="https://www.gov.br/pt-br/servicos/matricular-se-em-curso-de-educacao-superior-de-graduacao-licenciatura-tecnologia-e-bacharelado-ifsp" target="_blank" rel="noopener">Abrir a matrícula no gov.br</a></p>
 
-    <div class="caderno">
-      <h3 id="t-checklist">Checklist de <em>chegada</em></h3>
-      <progress id="progresso" value="0" aria-labelledby="t-checklist"></progress>
-      <p id="progresso-texto" class="nota"></p>
-      <p class="toque"><svg class="icone" aria-hidden="true"><use href="#i-toque"/></svg> <span>Toque nos itens que você já fez. Fica salvo neste navegador.</span></p>
-      <ul id="checklist" class="checklist">
-        <li><label><input type="checkbox" value="matricula"><span><b>Ler o edital e concluir a matrícula</b></span></label></li>
-        <li><label><input type="checkbox" value="aproveitamento"><span><b>Pedir aproveitamento de estudos</b><small>Se for o caso. É feito junto da matrícula</small></span></label></li>
-        <li><label><input type="checkbox" value="suap"><span><b>Ativar o acesso ao SUAP</b><small>É onde ficam as notas</small></span></label></li>
-        <li><label><input type="checkbox" value="email"><span><b>Ativar o e-mail institucional</b></span></label></li>
-        <li><label><input type="checkbox" value="ava"><span><b>Entrar no ambiente virtual</b><small>AVA/Moodle</small></span></label></li>
-        <li><label><input type="checkbox" value="horario"><span><b>Conferir horário e sala</b></span></label></li>
-        <li><label><input type="checkbox" value="biblioteca"><span><b>Conhecer a biblioteca</b></span></label></li>
+    <div id="documentos" class="caderno">
+      <h3>Documentos para a <em>matrícula</em></h3>
+      <ul class="documentos">
+        <li><strong>Ensino médio</strong> Certificado de conclusão e histórico escolar</li>
+        <li><strong>Identidade com foto e CPF</strong> RG, CIN ou CNH. Estrangeiros: RNE ou CRNM</li>
+        <li><strong>Foto 3x4</strong> Recente</li>
+        <li><strong>Comprovante de endereço</strong> Atualizado</li>
+        <li><strong>Quitação eleitoral</strong> <a href="https://www.tse.jus.br/servicos-eleitorais/certidoes/certidao-de-quitacao-eleitoral" target="_blank" rel="noopener">Emitir no site do TSE</a> ou declaração assinada</li>
+        <li><strong>Situação militar</strong> Só para homens de 18 a 45 anos</li>
       </ul>
-      <p id="carimbo" class="carimbo" hidden>Tudo pronto!</p>
+      <p class="toque"><svg class="icone" aria-hidden="true"><use href="#i-toque"/></svg> <span>Toque no seu caso para ver o que muda.</span></p>
+      <details><summary>Vou entrar por vaga reservada (cotas)</summary><p>Além da lista acima, comprove que fez todo o ensino médio em escola pública e envie os documentos da sua modalidade:</p><ul><li><strong>Renda:</strong> documentos e comprovantes de renda de todos da casa</li><li><strong>Pessoas pretas ou pardas:</strong> banca de heteroidentificação, no mesmo período do pedido de matrícula</li><li><strong>Indígenas, quilombolas e pessoas com deficiência:</strong> documentos próprios, descritos no edital</li></ul></details>
+      <details><summary>Ainda não tenho o certificado do ensino médio</summary><p>Em 2026, valia uma declaração de conclusão da escola, com o prazo para a entrega do certificado e do histórico. Os documentos finais precisam ser entregues depois.</p></details>
+      <details><summary>Tenho menos de 18 anos</summary><p>O responsável legal preenche e assina a autorização de matrícula e envia um documento de identidade com foto.</p></details>
+      <details><summary>Não tenho internet boa ou preciso de ajuda</summary><p>Em 2026, dava para ir ao campus no período de matrícula, com todos os documentos, e fazer o pedido em um computador de lá. Dúvidas: <a href="mailto:cra.itp@ifsp.edu.br">cra.itp@ifsp.edu.br</a>.</p></details>
     </div>
+    <p class="passos__depois"><strong>Matrícula confirmada?</strong> Ative o SUAP, o e-mail institucional e o AVA/Moodle e <a href="#horarios">confira seu horário</a>.</p>
+    <p class="nota">Fonte: <a href="https://processoseletivo.ifsp.edu.br/processo-seletivo-dos-cursos-superiores-sisu-2026-1/" target="_blank" rel="noopener">Edital IFSP-SISU nº 10/2026</a>.</p>
   </section>
 
   <section id="horarios" class="faixa faixa--verde" aria-labelledby="t-horarios">
@@ -246,7 +258,7 @@
   <section id="formacao" class="faixa faixa--vermelha" aria-labelledby="t-formacao">
     <h2 id="t-formacao"><span aria-hidden="true">6</span> TCC, estágio, <em>extensão e pesquisa</em></h2>
     <div class="cartoes cartoes--4">
-      <article class="cartao"><h3><svg class="icone" aria-hidden="true"><use href="#i-tcc"/></svg> TCC <small>obrigatório</small></h3><p>Individual ou em dupla, com 40 h e banca. Exige Metodologia da Pesquisa concluída e matrícula em Web 2 e Gerência de Projetos.</p></article>
+      <article class="cartao"><h3><svg class="icone" aria-hidden="true"><use href="#i-tcc"/></svg> TCC <small>obrigatório</small></h3><p>Individual, com 40 h e banca. Exige Metodologia da Pesquisa concluída e matrícula em Web 2 e Gerência de Projetos.</p></article>
       <article class="cartao"><h3><svg class="icone" aria-hidden="true"><use href="#i-estagio"/></svg> Estágio <small>opcional</small></h3><p>Até 6 h por dia e 30 h por semana, por no máximo dois anos.</p></article>
       <article class="cartao"><h3><svg class="icone" aria-hidden="true"><use href="#i-extensao"/></svg> Extensão <small>no currículo</small></h3><p>Atividades de Extensão 1 a 5, com projetos voltados à comunidade, do 2º ao 6º semestre.</p></article>
       <article class="cartao"><h3><svg class="icone" aria-hidden="true"><use href="#i-pesquisa"/></svg> Iniciação científica <small>oportunidade</small></h3><p>Pesquisa com orientação de um professor, como bolsista ou voluntário. Fique de olho nos editais.</p></article>
@@ -300,9 +312,10 @@
 </main>
 
 <footer>
-  <img src="assets/logo-tsi.png" alt="Logotipo de Tecnologia em Sistemas para Internet" width="72" height="72" loading="lazy">
+  <img src="assets/logo-tsi-redonda.png" alt="Logotipo de Tecnologia em Sistemas para Internet" width="72" height="72" loading="lazy">
   <p>Guia do Calouro TSI · atualizado em <span data-atualizado></span>. Em caso de divergência, valem os documentos oficiais.</p>
   <p><a href="https://itp.ifsp.edu.br/index.php/ensino-superior/tecnologia-em-sistemas-para-internet" target="_blank" rel="noopener">Página oficial do curso no campus</a> · <a href="https://tecweb.fabsoftware.itp.ifsp.edu.br/" target="_blank" rel="noopener">Site do TSI</a></p>
+  <p class="autoria">Desenvolvido por: <a href="https://github.com/m4halic3" target="_blank" rel="noopener">Mariana Alice</a></p>
 </footer>
 
 <dialog id="modal" aria-labelledby="modal-titulo">

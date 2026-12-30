@@ -79,7 +79,7 @@ const Movimento = (() => {
     gsap.from(".pizza", { scale: .6, rotation: -50, opacity: 0, duration: .8, ease: "back.out(1.4)", scrollTrigger: { trigger: ".pizza", start: "top 85%", once: true } });
 
     /* Itens aparecem em sequência. O que já está na tela não some. */
-    const itens = $$(".linha-tempo li, .dia, .cartao, .caderno, .aviso, .matriz > details, .lista, #regras > details, #dicas > details, .dicas li")
+    const itens = $$(".linha-tempo li, .passos li, .dia, .cartao, .caderno, .aviso, .matriz > details, .lista, #regras > details, #dicas > details, .dicas li")
       .filter(n => n.getBoundingClientRect().top > innerHeight);
     gsap.set(itens, { opacity: 0, y: 32 });
     ScrollTrigger.batch(itens, {
