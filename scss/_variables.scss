@@ -13,9 +13,13 @@ $vermelho: var(--vermelho);
 $vermelho-claro: var(--vermelho-claro);
 $amarelo: var(--amarelo);
 
-$raio: 14px;
+$raio: 4px;
 $fonte: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$condensada: "Anton", Impact, "Arial Narrow", sans-serif;
+$serifada: "Playfair Display", Georgia, serif;
+$mono: "Space Mono", ui-monospace, monospace;
 $tablet: 700px;
+$medio: 900px;
 $desktop: 1100px;
 
 @mixin a-partir($largura) {

@@ -17,6 +17,7 @@ As informações de quem está chegando ficam espalhadas entre editais, regulame
 | Regras | Aprovação, faltas, abono e aproveitamento de estudos, com um simulador de situação |
 | TCC e estágio | TCC, estágio, extensão e iniciação científica |
 | Apoio | Atendimento sociopedagógico, NAPNE, biblioteca e laboratórios |
+| Campus | Link para o [AccessMap](https://m4halic3.github.io/accessmap-ifsp/), mapa acessível criado por estudantes do curso em projeto de extensão |
 | Dicas | Conselhos práticos e dúvidas comuns |
 
 ## Acessibilidade
@@ -31,6 +32,16 @@ O guia foi pensado para ser lido por todos:
 
 As preferências ficam salvas somente no navegador de quem usa.
 
+## Identidade visual
+
+O visual segue a linguagem de colagem das publicações do curso: papel rasgado, letras recortadas, fita adesiva e fotos em meio-tom com borda de adesivo, em verde, vermelho e preto. As colagens foram montadas a partir de fotos em domínio público (CC0):
+
+- [Head of Alexander the Great](https://www.flickr.com/photos/40632439@N00/44011989612), de Thad Zajdowicz
+- [Mão com celular](https://www.flickr.com/photos/135396164@N05/23745887894), de freestocks.org
+- [Notebook](https://www.rawpixel.com/image/5907652/photo-image-background-public-domain-technology), [disquetes](https://www.rawpixel.com/image/6040633/old-computer-disk-free-public-domain-cc0-photo) e [livros antigos](https://www.rawpixel.com/image/6027566/photo-image-book-public-domain-children), do rawpixel
+
+A planta do campus vem do AccessMap (licença MIT).
+
 ## Como foi feito
 
 O site usa HTML, SCSS e JavaScript, sem framework e sem banco de dados. O conteúdo que muda a cada semestre, como horários e contatos, fica separado do restante do código.
@@ -40,7 +51,8 @@ O site usa HTML, SCSS e JavaScript, sem framework e sem banco de dados. O conte�
 | [Sass](https://sass-lang.com/) | Organiza os estilos e gera o CSS |
 | [GSAP e ScrollTrigger](https://gsap.com/) | Animações de mouse e de rolagem |
 | [Lenis](https://lenis.dev/) | Rolagem suave |
-| [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) | Fonte criada para leitores com baixa visão |
+| [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) | Fonte dos textos, criada para leitores com baixa visão |
+| [Anton](https://fonts.google.com/specimen/Anton), [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) e [Space Mono](https://fonts.google.com/specimen/Space+Mono) | Títulos, destaques e etiquetas |
 | [Phosphor Icons](https://phosphoricons.com/) | Ícones |
 | [VLibras](https://www.gov.br/governodigital/pt-br/acessibilidade-e-usuario/vlibras) | Tradução em Libras, carregada só quando ativada |
 
@@ -51,7 +63,7 @@ O site usa HTML, SCSS e JavaScript, sem framework e sem banco de dados. O conte�
     scss/           estilos, com as cores de cada tema
     css/            CSS gerado a partir do SCSS
     vendor/         bibliotecas externas
-    assets/         logo e fotos
+    assets/         logo, fotos e colagens
 
 ## Fontes das informações
 

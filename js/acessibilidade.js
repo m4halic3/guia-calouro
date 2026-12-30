@@ -79,8 +79,8 @@ function refletirPreferencias(p) {
 document.addEventListener("preferencias", e => refletirPreferencias(e.detail));
 refletirPreferencias(Preferencias.atual());
 
-/* Links que abrem em nova aba avisam o leitor de tela */
-$$('a[target="_blank"]').forEach(a => a.append(el("span", { class: "so-leitor" }, " (abre em nova aba)")));
+/* Links que abrem em nova aba mostram um ícone e avisam o leitor de tela */
+$$('a[target="_blank"]').forEach(a => a.append(...(a.matches(".mapa-link") ? [] : [icone("externo")]), el("span", { class: "so-leitor" }, " (abre em nova aba)")));
 
 /* Menu fecha com Esc */
 $(".topo").addEventListener("keydown", e => {

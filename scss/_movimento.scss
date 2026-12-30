@@ -2,7 +2,7 @@
 
 /* Progresso da leitura: um bloco para cada seção, como no "i" da logo */
 .trilha {
-  position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; height: 5px;
+  position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; height: 5px;
   i { background: $borda; overflow: hidden; border-radius: 2px;
     &::before { content: ""; display: block; height: 100%; background: $verde; transform-origin: left; transform: scaleX(var(--p, 0)); } }
 }
@@ -20,12 +20,12 @@
   &:hover { --luz: var(--brilho); }
 }
 
-.hero { perspective: 900px; }
-
 /* transform e opacity ficam de fora aqui: quem anima os dois nestes elementos é o GSAP */
 .cartao, .contato, .aula, .btn, .materia, .chip, .abas button {
   @include com-movimento { transition: translate .25s, box-shadow .25s, border-color .2s, background-color .2s; }
 }
+.checklist input::after { @include com-movimento { transition: scale .3s cubic-bezier(.3, 1.8, .5, 1), opacity .1s; } }
+.checklist b { @include com-movimento { transition: background-size .35s, color .2s; } }
 .recado { @include com-movimento { transition: opacity .25s, visibility .25s; } }
 .chave input::before { @include com-movimento { transition: transform .2s; } }
 .cartao, .contato, button.aula { @include com-movimento { &:hover { translate: 0 -4px; box-shadow: var(--sombra); } } }
@@ -47,5 +47,6 @@ dialog {
 
 @media print {
   .topo, .rastro, .recado, .pular { display: none !important; }
+  .faixa { color: #000; }
   main * { opacity: 1 !important; transform: none !important; }
 }

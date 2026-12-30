@@ -5,10 +5,12 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo-h, 64px) + 1
 html.lenis { scroll-behavior: auto; }
 body { margin: 0; font-family: $fonte; color: $texto; background: $fundo; line-height: 1.6; }
 img { max-width: 100%; }
-.marca img, .hero__logo { border-radius: 50%; }
 a { color: $marca; text-underline-offset: 2px; overflow-wrap: anywhere; }
 h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; margin: 0 0 .5rem; }
-h3 { margin-top: 1.5rem; }
+h1, h2, h3 { font-family: $condensada; font-weight: 400; letter-spacing: .01em; text-transform: uppercase; }
+h3 { margin-top: 1.5rem; font-size: 1.6rem; }
+/* Parte do título em itálico serifado, como nas artes do curso. A fonte já é itálica. */
+h2 em, h3 em { font-family: $serifada; font-style: normal; font-weight: 700; letter-spacing: 0; text-transform: none; }
 :focus-visible { outline: 3px solid $vermelho; outline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; }
 [hidden] { display: none !important; }

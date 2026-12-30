@@ -1,38 +1,84 @@
 @use "variables" as *;
 
+/* ---------- Letras e etiquetas da colagem ---------- */
+.recorte {
+  display: inline-flex; align-items: center; gap: .07em; font-style: normal; line-height: 1; letter-spacing: 0; word-spacing: 0;
+  i {
+    display: grid; place-items: center; flex: none; width: .98em; height: 1.22em; font-style: normal; font-family: $condensada; font-weight: 400;
+    background: #c8191e; color: #fff; box-shadow: 1px 2px 3px rgba(0, 0, 0, .3); clip-path: polygon(3% 4%, 97% 0, 100% 95%, 0 100%);
+    &:nth-child(1) { rotate: -5deg; }
+    &:nth-child(2) { rotate: 3deg; background: var(--tinta); font-family: $serifada; font-weight: 800; clip-path: polygon(0 0, 96% 5%, 100% 100%, 5% 96%); }
+    &:nth-child(3) { rotate: -2deg; background: #fff; color: #151a17; }
+    &:nth-child(4) { rotate: 5deg; background: #23813a; font-family: $mono; font-weight: 700; }
+    &:nth-child(5) { rotate: -4deg; background: var(--tinta); clip-path: polygon(0 5%, 100% 0, 95% 100%, 4% 94%); }
+    &:nth-child(6) { rotate: 2deg; }
+    &:nth-child(7) { rotate: -3deg; background: #ffe08a; color: #151a17; font-family: $serifada; font-weight: 800; }
+    &:nth-child(8) { rotate: 7deg; background: #23813a; }
+  }
+}
+.etiqueta {
+  display: inline-block; width: fit-content; margin: 0; padding: .25rem .7rem; background: var(--etiqueta); color: var(--sobre-etiqueta); font-family: $mono; font-weight: 700; font-size: .82rem; rotate: -1.5deg;
+}
+.recortado { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+
+/* Imagem recortada ao lado do conteúdo */
+.abre {
+  display: grid; gap: 1.5rem 3rem; align-items: center; justify-items: center; max-width: 940px; margin: 0 auto 2.5rem; text-align: center;
+  > * { min-width: 0; }
+  h3 { margin-top: 0; }
+  .recortado { max-width: 230px; }
+  @include a-partir($medio) {
+    grid-template-columns: 5fr 7fr;
+    .recortado { max-width: 340px; }
+    &--invertido { grid-template-columns: 7fr 5fr; .recortado { order: 1; } }
+  }
+}
+
+/* O mapa do campus é a imagem principal da seção, então ganha mais espaço */
+.abre--mapa {
+  max-width: none;
+  .recortado { max-width: 560px; }
+  .etiqueta { margin: 0 auto .8rem; }
+  @include a-partir($medio) { grid-template-columns: 7fr 5fr; .recortado { max-width: 640px; } }
+}
+
+/* ---------- Botões ---------- */
 .btn {
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .55rem 1.2rem; border: 2px solid $marca; border-radius: 99px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .6rem 1.4rem; border: 2px solid $marca; border-radius: $raio;
   background: $marca; color: $sobre-marca; font-weight: 700; text-decoration: none;
   &--vazado { background: transparent; color: $marca; }
 }
 
+/* ---------- Cartões de papel ---------- */
 .cartoes {
-  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  &--4 { @include a-partir($tablet) { grid-template-columns: repeat(2, 1fr); } @include a-partir($desktop) { grid-template-columns: repeat(4, 1fr); } }
+  &--2 { width: 100%; @include a-partir(520px) { grid-template-columns: repeat(2, 1fr); } }
 }
 .cartao {
-  border: 1px solid $borda; border-top: 6px solid $verde; border-radius: $raio; padding: 1rem 1.2rem; background: $superficie;
-  h3 { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-  .icone { width: 1.5rem; height: 1.5rem; color: $marca; }
-  small { font-size: .7rem; color: $vermelho; text-transform: uppercase; }
+  border: 1px solid $borda; border-radius: $raio; padding: 1.5rem 1.2rem; background-color: $superficie; color: $texto; text-align: center;
+  h3 { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin: 0 0 .5rem; font-size: 1.35rem; }
+  p { margin: 0; }
+  .icone { box-sizing: content-box; width: 1.6rem; height: 1.6rem; padding: .6rem; background: $marca; color: $sobre-marca; rotate: -4deg; clip-path: polygon(4% 0, 100% 5%, 95% 100%, 0 94%); }
+  &:nth-child(even) .icone { rotate: 4deg; background: $vermelho; color: var(--sobre-vermelho); }
+  small { padding: .1rem .5rem; background: $texto; color: $superficie; font-family: $mono; font-size: .8rem; text-transform: none; }
 }
 
 .contato {
-  display: flex; gap: .9rem; align-items: flex-start; border: 1px solid $borda; border-radius: $raio; padding: 1rem; background: $superficie;
+  display: flex; gap: .9rem; align-items: center; border: 1px solid $borda; border-radius: $raio; padding: 1rem; background-color: $superficie;
   > div { min-width: 0; }
   h4, p { margin: 0; }
-  &--setor h4 { margin-top: .4rem; }
+  &--setor { justify-content: center; text-align: center; h4 { margin-top: .4rem; } .email { justify-content: center; } }
 }
-
-.tag { font-size: .72rem; font-weight: 700; background: $realce; color: $marca; padding: .15rem .55rem; border-radius: 99px; }
+.tag { padding: .15rem .55rem; background: $realce; color: $marca; font-size: .8rem; font-weight: 700; }
 
 .avatar {
   flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
   background: $marca; color: $sobre-marca; font-weight: 800;
   img { width: 100%; height: 100%; object-fit: cover; }
 }
-
 .email { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9rem; }
-.btn-copiar { display: inline-flex; align-items: center; gap: .3rem; min-height: 28px; border: 1px solid $borda-controle; border-radius: 99px; background: $superficie; font-size: .8rem; padding: .1rem .7rem; &:hover { border-color: $marca; color: $marca; } }
+.btn-copiar { display: inline-flex; align-items: center; gap: .3rem; min-height: 30px; border: 1px solid $borda-controle; border-radius: $raio; background: $superficie; font-size: .82rem; padding: .1rem .6rem; &:hover { border-color: $marca; color: $marca; } }
 .pendente { color: $vermelho; font-size: .9rem; }
 
 dialog {
@@ -42,14 +88,56 @@ dialog {
   .email { justify-content: center; }
   .fechar { position: absolute; right: .5rem; top: .5rem; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; &:hover { background: $realce; } }
   .modal-disc { font-weight: 700; margin-bottom: 0; }
-  .plantao { background: $realce; border-radius: 8px; padding: .5rem; font-size: .85rem; }
+  .plantao { background: $realce; border-radius: $raio; padding: .5rem; font-size: .88rem; }
 }
 
+/* ---------- Itens que abrem ---------- */
 details {
-  border: 1px solid $borda; border-radius: $raio; padding: .3rem 1rem; margin-top: .7rem; background: $superficie;
-  summary { cursor: pointer; font-weight: 700; padding: .55rem 0; }
+  border: 1px solid $borda; border-radius: $raio; padding: .3rem 1.1rem; margin: .7rem auto 0; background: $superficie;
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; cursor: pointer; font-weight: 700; list-style: none;
+    &::-webkit-details-marker { display: none; }
+    &::after { content: ""; flex: none; width: 30px; height: 30px; background: $marca; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 26% 38%, 50% 62%, 74% 38%, 82% 46%, 50% 78%, 18% 46%, 26% 38%, 0 0); }
+    &:hover { color: $marca; }
+    h3 { margin: 0; font-size: 1.3rem; }
+  }
+  &[open] > summary::after { rotate: 180deg; }
+}
+#regras > details, #dicas > details { max-width: 760px; }
+.lista {
+  > .cartoes { padding: .4rem 0 1rem; }
+  summary span { display: inline-block; min-width: 1.9em; margin-left: .3rem; padding: .1rem .4rem; background: $realce; color: $marca; font-family: $mono; font-size: .95rem; text-align: center; }
 }
 
-.destaque { background: $realce; border-radius: $raio; padding: 1rem 1.2rem; margin: 1.2rem 0; h3 { margin-top: 0; } p { margin-bottom: 0; } }
-.aviso { background: $amarelo; border-left: 6px solid $vermelho; border-radius: 8px; padding: .8rem 1rem; }
-.nota { color: $suave; font-size: .88rem; }
+/* ---------- Folha de caderno e bilhete, presos com fita ---------- */
+@mixin fita($angulo) {
+  position: relative;
+  &::before { content: ""; position: absolute; left: 50%; top: -15px; width: 116px; height: 30px; translate: -50% 0; rotate: $angulo; background: var(--fita);
+    clip-path: polygon(0 0, 100% 0, 97% 17%, 100% 33%, 97% 50%, 100% 67%, 97% 83%, 100% 100%, 0 100%, 3% 83%, 0 67%, 3% 50%, 0 33%, 3% 17%); }
+}
+.caderno {
+  @include fita(-2deg);
+  padding: 2.4rem clamp(1rem, 5vw, 2.6rem) 1.8rem; border: 1px solid $borda; border-radius: $raio; background-color: $superficie; box-shadow: var(--sombra); text-align: center;
+  background-image: linear-gradient(var(--quadricula) 1px, transparent 1px), linear-gradient(90deg, var(--quadricula) 1px, transparent 1px); background-size: 24px 24px;
+  h3 { margin: 0 0 1rem; }
+}
+.aviso { @include fita(2deg); max-width: 680px; margin: 3rem auto; padding: 1.8rem 1.4rem 1.3rem; background: $amarelo; text-align: center; text-wrap: pretty; }
+.nota { color: $suave; font-size: .9rem; }
+.centro { text-align: center; }
+.maior { font-size: 1.2rem; text-wrap: balance; }
+
+/* ---------- Convites à interação: mostram o que dá para tocar ---------- */
+.toque {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; width: fit-content; max-width: 100%; margin: 1rem auto; padding: .4rem .9rem; background: $amarelo; color: $texto; font-size: .95rem; font-weight: 600; text-align: left;
+  clip-path: polygon(0 6%, 99% 0, 100% 94%, 1% 100%);
+  .icone { width: 1.5rem; height: 1.5rem; }
+}
+a[target="_blank"]:not(.btn) > .icone { width: 1em; height: 1em; margin-left: .2em; vertical-align: -.12em; }
+.mapa-link { display: block; width: 100%; .recortado { @include com-movimento { transition: scale .3s, rotate .3s; } } &:hover .recortado { scale: 1.025; rotate: -1deg; } }
+
+/* ---------- Barra de rolagem ---------- */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: $fundo; border-left: 1px solid $borda; }
+::-webkit-scrollbar-thumb { background: var(--rolagem); border: 3px solid $fundo; border-radius: 5px; &:hover, &:active { background: $vermelho; } }
+::-webkit-scrollbar-corner { background: $fundo; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--rolagem) $fundo; } }

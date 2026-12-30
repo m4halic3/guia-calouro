@@ -3,3 +3,7 @@
   font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-display: swap; font-weight: 200 800;
   src: url("../vendor/atkinson-hyperlegible-next.woff2") format("woff2");
 }
+/* Letras das colagens: as mesmas famílias visuais das artes do curso */
+@font-face { font-family: "Anton"; font-display: swap; font-weight: 400; src: url("../vendor/anton.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-display: swap; font-style: normal; font-weight: 400 900; src: url("../vendor/playfair-display-italic.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-display: swap; font-weight: 700; src: url("../vendor/space-mono.woff2") format("woff2"); }

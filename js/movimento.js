@@ -55,9 +55,16 @@ const Movimento = (() => {
 
   function animarRolagem() {
     /* Abertura */
-    gsap.from(".hero > div > *", { y: 28, opacity: 0, duration: .7, stagger: .08, ease: "power3.out", clearProps: "all" });
-    gsap.from(".hero__logo", { scale: .8, rotation: -14, opacity: 0, duration: 1, ease: "back.out(1.5)" });
-    gsap.to(".hero__logo", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.from(".hero__texto > *", { y: 28, opacity: 0, duration: .7, stagger: .08, ease: "power3.out", clearProps: "all" });
+    /* As peças da colagem são "coladas" uma a uma e se separam ao rolar, conforme a profundidade */
+    const pecas = $$(".colagem [data-prof]");
+    gsap.from(pecas, { scale: 1.25, rotation: i => (i % 2 ? 10 : -10), opacity: 0, duration: .5, stagger: .1, delay: .15, ease: "power3.out" });
+    pecas.forEach(p => gsap.to(p, {
+      yPercent: -p.dataset.prof * .7, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+    }));
+    $$(".recortado").forEach(n => gsap.from(n, {
+      scale: 1.12, rotation: -7, opacity: 0, duration: .55, ease: "power3.out", scrollTrigger: { trigger: n, start: "top 85%", once: true }
+    }));
 
     /* Títulos: o número gira para o lugar */
     $$("section > h2 span").forEach(n => gsap.from(n, {
@@ -69,8 +76,10 @@ const Movimento = (() => {
       "--tracado": 1, ease: "none", scrollTrigger: { trigger: ".linha-tempo", start: "top 80%", end: "bottom 55%", scrub: true }
     });
 
+    gsap.from(".pizza", { scale: .6, rotation: -50, opacity: 0, duration: .8, ease: "back.out(1.4)", scrollTrigger: { trigger: ".pizza", start: "top 85%", once: true } });
+
     /* Itens aparecem em sequência. O que já está na tela não some. */
-    const itens = $$(".linha-tempo li, .checklist li, .dia, .cartao, .contato, .destaque, .aviso, .matriz > details, #regras > details, #dicas > details, .dicas li, table")
+    const itens = $$(".linha-tempo li, .dia, .cartao, .caderno, .aviso, .matriz > details, .lista, #regras > details, #dicas > details, .dicas li")
       .filter(n => n.getBoundingClientRect().top > innerHeight);
     gsap.set(itens, { opacity: 0, y: 32 });
     ScrollTrigger.batch(itens, {
@@ -126,16 +135,19 @@ const Movimento = (() => {
     ouvir(document.documentElement, "pointerleave", esconder);
     ouvir(document, "pointerdown", () => gsap.fromTo(pecas, { scale: 1.7 }, { scale: 1, duration: .4, stagger: .03, ease: "back.out(3)" }));
 
-    /* A logo se inclina na direção do mouse */
-    const hero = $(".hero"), logo = $(".hero__logo");
-    const girarX = gsap.quickTo(logo, "rotationX", { duration: .6, ease: "power2" });
-    const girarY = gsap.quickTo(logo, "rotationY", { duration: .6, ease: "power2" });
+    /* As camadas da colagem se deslocam com o mouse, como papéis em alturas diferentes */
+    const hero = $(".hero");
+    const camadas = $$(".colagem [data-prof]").map(p => ({
+      prof: +p.dataset.prof,
+      x: gsap.quickTo(p, "x", { duration: .7, ease: "power2" }),
+      y: gsap.quickTo(p, "y", { duration: .7, ease: "power2" })
+    }));
+    const deslocar = (dx, dy) => camadas.forEach(c => { c.x(dx * c.prof); c.y(dy * c.prof); });
     ouvir(hero, "pointermove", e => {
       const r = hero.getBoundingClientRect();
-      girarY(((e.clientX - r.left) / r.width - .5) * 26);
-      girarX(((e.clientY - r.top) / r.height - .5) * -26);
+      deslocar(.5 - (e.clientX - r.left) / r.width, .5 - (e.clientY - r.top) / r.height);
     });
-    ouvir(hero, "pointerleave", () => { girarX(0); girarY(0); });
+    ouvir(hero, "pointerleave", () => deslocar(0, 0));
 
     /* Botões principais atraídos pelo mouse */
     $$(".acoes .btn").forEach(b => {

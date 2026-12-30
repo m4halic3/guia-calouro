@@ -84,19 +84,20 @@ function desenharHorario(sem) {
       ...aulas.map(([aula, hora]) => aula
         ? el("button", { type: "button", class: "aula" + (dobrada ? " aula--dobrada" : ""),
             onclick: () => abrirDisciplina(aula, `${dia}, ${hora} · ${h.sala}`) },
-            el("small", {}, hora), el("strong", {}, aula[0]), el("span", {}, PROFESSORES[aula[2]].nome.split(" ").slice(0, 2).join(" ")))
+            el("small", {}, hora), el("strong", {}, aula[0]), el("span", {}, PROFESSORES[aula[2]].nome.split(" ").slice(0, 2).join(" ")),
+            el("em", { class: "aula__acao" }, icone("toque"), "Ver detalhes"))
         : el("p", { class: "aula aula--vazia" }, "Sem aula presencial")));
   }));
   $("#sala").textContent = h.sala;
   $("#ead").replaceChildren(...h.ead.map(([nome, cod, prof, n]) =>
-    el("button", { type: "button", class: "chip", onclick: () => abrirDisciplina([nome, cod, prof], `EaD · ${n} aulas semanais`) }, "EaD · " + nome)));
+    el("button", { type: "button", class: "chip", onclick: () => abrirDisciplina([nome, cod, prof], `EaD · ${n} aulas semanais`) }, icone("toque"), "EaD · " + nome)));
   $$("[data-sem]").forEach(t => t.setAttribute("aria-pressed", t.dataset.sem === sem));
   store.set("semestre", sem);
 }
 
 /* Contatos */
 function desenharContatos() {
-  const termo = norm($("#busca").value);
+  const termo = norm($("#busca").value.trim());
   const profs = Object.values(PROFESSORES)
     .filter(p => p.email && norm(p.nome + p.email).includes(termo));
   const setores = SETORES.filter(s => norm(s.join(" ")).includes(termo));
@@ -105,6 +106,10 @@ function desenharContatos() {
   $("#lista-setores").replaceChildren(...setores.map(([grupo, setor, pessoa, email]) =>
     el("article", { class: "contato contato--setor" }, el("div", {},
       el("span", { class: "tag" }, grupo), el("h4", {}, setor), el("p", {}, pessoa), linhaEmail(email)))));
+  $("#n-profs").textContent = profs.length;
+  $("#n-setores").textContent = setores.length;
+  /* Ao buscar, as listas com resultado se abrem sozinhas */
+  $$("details.lista").forEach((d, i) => { if (termo) d.open = [profs, setores][i].length > 0; });
   const total = profs.length + setores.length;
   $("#busca-status").textContent = !total ? "Nenhum contato encontrado." : `${total} ${total === 1 ? "contato" : "contatos"} na lista`;
   $("#copiar-todos").onclick = () => copiar([...profs.map(p => p.email), ...setores.map(s => s[3])].join(", "), "E-mails copiados");
@@ -127,8 +132,10 @@ function selecionar(cod) {
 }
 
 function desenharMatriz() {
+  /* Em telas largas a matriz aparece inteira; no celular, só o 1º semestre começa aberto */
+  const larga = matchMedia("(min-width: 700px)").matches;
   $("#matriz").replaceChildren(...MATRIZ.map((lista, i) =>
-    el("details", i === 0 ? { open: "" } : {}, el("summary", {}, `${i + 1}º semestre`),
+    el("details", larga || i === 0 ? { open: "" } : {}, el("summary", {}, `${i + 1}º semestre`),
       ...lista.map(([cod, nome, aulas, , ead]) =>
         el("button", { type: "button", class: "materia", "data-cod": cod, "aria-pressed": "false", onclick: () => selecionar(cod) },
           el("span", {}, nome), el("small", {}, `${aulas} aulas/sem.${ead ? " · EaD" : ""}`))))));
@@ -160,6 +167,7 @@ function iniciarChecklist() {
     store.set("checklist", marcados);
     $("#progresso").value = marcados.length;
     $("#progresso-texto").textContent = `${marcados.length} de ${caixas.length} concluídos`;
+    $("#carimbo").hidden = marcados.length < caixas.length;
   };
   $("#progresso").max = caixas.length;
   caixas.forEach(c => { c.checked = feitos.includes(c.value); c.addEventListener("change", atualizar); });
