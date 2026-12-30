@@ -1,0 +1,1 @@
+Coloque aqui as fotos autorizadas (ex.: anderson.jpg) e informe o nome no campo foto em js/data.js.

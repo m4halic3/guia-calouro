@@ -1,0 +1,40 @@
+@use "variables" as *;
+
+#painel-acesso {
+  width: min(94vw, 480px); max-height: 88dvh; overflow-y: auto; text-align: left;
+  h2 { padding-right: 2rem; font-size: min(1.3rem, 6vw); overflow-wrap: anywhere; }
+  fieldset { border: 0; padding: 0; margin: 1rem 0 .4rem; }
+  legend { font-weight: 700; padding: 0 0 .4rem; }
+}
+.opcoes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .4rem;
+  label { position: relative; display: grid; place-items: center; min-height: 44px; border: 2px solid $borda-controle; border-radius: 10px; cursor: pointer; font-weight: 700; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label:has(:checked) { background: $marca; border-color: $marca; color: $sobre-marca; }
+  label:has(:focus-visible) { outline: 3px solid $vermelho; outline-offset: 3px; }
+}
+.chave {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid $borda; cursor: pointer;
+  strong, small { display: block; }
+  small { color: $suave; }
+  input {
+    appearance: none; flex: none; position: relative; width: 50px; height: 28px; margin: 0; border: 2px solid $borda-controle; border-radius: 99px; background: $superficie; cursor: pointer;
+    &::before { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: $borda-controle; }
+    &:checked { background: $marca; border-color: $marca; &::before { background: $sobre-marca; transform: translateX(22px); } }
+  }
+}
+#acesso-restaurar { margin-top: 1.2rem; }
+
+.recado {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 40; translate: -50% 0; max-width: 90vw; padding: .7rem 1.2rem; border-radius: 99px;
+  background: var(--painel); color: var(--sobre-painel); border: 1px solid $borda-controle; font-weight: 700; pointer-events: none;
+  opacity: 0; visibility: hidden;
+  &.visivel { opacity: 1; visibility: visible; }
+}
+
+/* Cores forçadas do sistema (alto contraste do Windows) */
+@media (forced-colors: active) {
+  .trilha i::before { background: Highlight; }
+  .opcoes label:has(:checked), .abas button[aria-pressed="true"] { outline: 3px solid Highlight; }
+  .chave input { appearance: auto; &::before { content: none; } }
+}

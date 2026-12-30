@@ -1,0 +1,25 @@
+/* As cores mudam conforme o tema. Os valores ficam em _temas.scss. */
+$fundo: var(--fundo);
+$superficie: var(--superficie);
+$texto: var(--texto);
+$suave: var(--suave);
+$borda: var(--borda);
+$borda-controle: var(--borda-controle);
+$verde: var(--verde);
+$marca: var(--marca);
+$sobre-marca: var(--sobre-marca);
+$realce: var(--realce);
+$vermelho: var(--vermelho);
+$vermelho-claro: var(--vermelho-claro);
+$amarelo: var(--amarelo);
+
+$raio: 14px;
+$fonte: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$tablet: 700px;
+$desktop: 1100px;
+
+@mixin a-partir($largura) {
+  @media (min-width: $largura) { @content; }
+}
+/* Com movimento: só quando a pessoa não pediu para reduzir animações. */
+@mixin com-movimento { :root:not([data-movimento="reduzido"]) & { @content; } }

@@ -1,0 +1,47 @@
+@mixin claro {
+  color-scheme: light;
+  --fundo: #ffffff; --superficie: #ffffff; --texto: #151a17; --suave: #55605a;
+  --borda: #d5e3d8; --borda-controle: #72857a;
+  --verde: #2b9139; --marca: #14532d; --sobre-marca: #ffffff; --realce: #e9f6eb;
+  --vermelho: #c0161b; --vermelho-claro: #fdecec; --amarelo: #fff4d6; --atencao: #a87500;
+  --painel: #151a17; --sobre-painel: #ffffff; --link-painel: #9be3a5;
+  --brilho: rgba(43, 145, 57, .16); --sombra: 0 10px 28px rgba(20, 83, 45, .14);
+}
+@mixin escuro {
+  color-scheme: dark;
+  --fundo: #101613; --superficie: #18211c; --texto: #e9f0eb; --suave: #a9b8ae;
+  --borda: #2e3d34; --borda-controle: #718779;
+  --verde: #3fb352; --marca: #86dd97; --sobre-marca: #0c2113; --realce: #1c2d22;
+  --vermelho: #ff8f8a; --vermelho-claro: #3a1f1f; --amarelo: #352d15; --atencao: #e5b045;
+  --painel: #26352c; --sobre-painel: #f2f7f3; --link-painel: #9be3a5;
+  --brilho: rgba(134, 221, 151, .16); --sombra: 0 10px 28px rgba(0, 0, 0, .45);
+}
+
+:root { @include claro; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema]) { @include escuro; } }
+:root[data-tema="escuro"] { @include escuro; }
+
+:root[data-contraste="alto"] {
+  --fundo: #ffffff; --superficie: #ffffff; --texto: #000000; --suave: #1f1f1f;
+  --borda: #000000; --borda-controle: #000000; --verde: #00511a; --marca: #00401a; --realce: #ffffff;
+  --vermelho: #8f0000; --vermelho-claro: #ffffff; --amarelo: #ffffff; --atencao: #6b4a00;
+  --painel: #000000; --sobre-painel: #ffffff; --link-painel: #ffffff; --brilho: transparent;
+}
+:root[data-contraste="alto"][data-tema="escuro"] {
+  --fundo: #000000; --superficie: #000000; --texto: #ffffff; --suave: #f0f0f0;
+  --borda: #ffffff; --borda-controle: #ffffff; --verde: #7dff97; --marca: #ffe94d; --sobre-marca: #000000; --realce: #000000;
+  --vermelho: #ffb3b0; --vermelho-claro: #000000; --amarelo: #000000; --atencao: #ffe94d;
+}
+
+/* Preferências de leitura */
+:root[data-texto="112"] { font-size: 112.5%; }
+:root[data-texto="125"] { font-size: 125%; }
+:root[data-texto="150"] { font-size: 150%; }
+:root[data-espaco="amplo"] body {
+  line-height: 1.9; letter-spacing: .05em; word-spacing: .14em;
+  p, li { margin-bottom: 1em; }
+}
+:root[data-links="sublinhados"] a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Troca de tema em círculo, a partir do botão */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
